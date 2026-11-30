@@ -57,6 +57,15 @@ the jarvis skill.` Only creation returns the URL: write it to
 Jarvis thread, delete that task and make a new one here. Rename this thread to
 Jarvis with `t3_thread_update` and ask him to pin it.
 
+The morning event has its own task, so each workday starts a fresh session in this
+same pinned thread instead of piling days onto one context. `jarvis status` shows it as
+`morningWebhookConfigured`. If it is false, create a second webhook task bound to this
+thread with `freshSession: true`, prompt `[jarvis event] Morning: a new day starts a
+fresh session in this thread. Read the newest events with jarvis events and follow the
+jarvis skill.`, and write its URL to `~/.config/jarvis/webhook-morning` (mode 0600).
+Without it, mornings fall back to the main webhook. Weekends have no morning event,
+so a weekend continues the last session unless he types `/clear`.
+
 The URL is a relay outside his machine. The watcher sends only an event type and an
 id, and you treat even those as a hint: the truth is `jarvis events --since <id>`.
 
