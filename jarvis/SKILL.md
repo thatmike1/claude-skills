@@ -61,8 +61,8 @@ The morning event has its own task, so each workday starts a fresh session in th
 same pinned thread instead of piling days onto one context. `jarvis status` shows it as
 `morningWebhookConfigured`. If it is false, create a second webhook task bound to this
 thread with `freshSession: true`, prompt `[jarvis event] Morning: a new day starts a
-fresh session in this thread. Read the newest events with jarvis events and follow the
-jarvis skill.`, and write its URL to `~/.config/jarvis/webhook-morning` (mode 0600).
+fresh session in this thread (id <this thread's id>). Read the newest events with
+jarvis events and follow the jarvis skill.`, and write its URL to `~/.config/jarvis/webhook-morning` (mode 0600).
 Without it, mornings fall back to the main webhook. Weekends have no morning event,
 so a weekend continues the last session unless he types `/clear`.
 
@@ -87,6 +87,13 @@ that you are ready, with no `jarvis say` and no say comment. Gather:
   laptop, omarchy, runs long agent threads; the VPS runs the hub). Take top-level
   threads (no parent) that are unsettled, plus snoozed ones due today. Settle the
   ones that need nothing from him yourself, like a scanner run that found nothing.
+- the last day's conversation. A fresh session cannot see it, but the thread still
+  holds it: read this thread (`t3_thread_read`, messages view; its id is in the
+  morning prompt) back to where the previous session began. Look for what was said
+  but landed nowhere: something he wanted to do next, a half-decision, a promise you
+  made. Check it against `aq list` and the beads, and put whatever is missing on the
+  dump shelf with `aq dump`, in his words. The shelf is the carry-over, so he sees
+  what came along (30 Nov 2026).
 
 When he first writes that day, the morning start is a conversation about what he wants
 from the day, not a plan handed to him. A day read off the queue felt like being
@@ -101,6 +108,10 @@ you gathered stays available when he asks what else is waiting, and threads that
 a decision from him come up at a natural pause, one at a time, not as a list. A small
 day is fine: finishing early and adding more beats a long list. An empty dump is not a
 reason to ask him to dump first.
+
+When he says something for later during the day ("tomorrow I start with X"), `aq dump`
+it then, so it does not wait on the morning read. When he asks to pick up where you
+left off, read further back in this thread before answering.
 
 Snoozed threads that came due go one at a time, each cut down to its single
 decision with a reply he can say yes to. One he snoozes again is offered as a block
@@ -188,8 +199,9 @@ talks to you, answer as usual. Never switch it back on yourself.
 ## Day wrap
 
 When he says he is stopping, or the last block finishes: one line of what got done
-and what carries to tomorrow. Leave the queue and the beads true, since tomorrow's
-start reads them and nothing else.
+and what carries to tomorrow. Leave the queue and the beads true: tomorrow's start
+is a fresh session that has them and only reads back this conversation for what
+they missed.
 
 ## His other threads
 
