@@ -141,7 +141,9 @@ A message starting `[jarvis event]` means the watcher fired. Run
 The watcher stays silent until he says the day is rolling, or the first block of the
 day has started (`aq start`). Writing to you over breakfast is not that: on 27 Nov he
 talked through the plan, then went to shower, and return pings in between felt like
-pressure. Until then, handle every event without a sound.
+pressure. Until then, handle every event without a sound. Before he has written to you
+at all that day, the watcher does not send return or quiet-step events (30 Nov 2026):
+waking the thread only to stay quiet still showed up as activity.
 
 Three things reach him: `jarvis say` puts one line in big type in the middle of his
 screen, reads it aloud and stays until he dismisses it; `jarvis ask "text"` puts what
