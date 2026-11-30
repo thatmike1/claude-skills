@@ -151,6 +151,10 @@ This is the default for every block, not a rescue for skipped ones.
   shared rules say), never as a `delegate_task` child: a child wakes this thread
   when it finishes, and this thread should stay his conversation. Read a launched
   thread at the next watcher moment, or when he asks.
+- A block he does in another thread with its own agent (a walkthrough, a talk) gets
+  `aq start` but no `jarvis step`. Only messages to this thread reset the quiet
+  timer, so a step left set fires quiet-step after 20 minutes while he is busy
+  talking over there (30 Nov 2026).
 - When a step is done: `jarvis step --done`, a bead comment if its state changed,
   `aq finish <id>` when the block is.
 
