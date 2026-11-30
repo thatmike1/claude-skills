@@ -151,10 +151,12 @@ This is the default for every block, not a rescue for skipped ones.
   shared rules say), never as a `delegate_task` child: a child wakes this thread
   when it finishes, and this thread should stay his conversation. Read a launched
   thread at the next watcher moment, or when he asks.
-- A block he does in another thread with its own agent (a walkthrough, a talk) gets
-  `aq start` but no `jarvis step`. Only messages to this thread reset the quiet
-  timer, so a step left set fires quiet-step after 20 minutes while he is busy
-  talking over there (30 Nov 2026).
+- A block he does in another thread with its own agent (a walkthrough, a talk) still
+  gets a step, and the step names that thread. Only messages to this thread reset
+  the quiet timer, so on its quiet-step read that thread first (`t3_thread_read`):
+  his messages there since the last ping mean he is on it, stay silent. Otherwise
+  he may have drifted, and he wants a light reminder then, not silence and not a
+  "are you doing it?" question (30 Nov 2026).
 - When a step is done: `jarvis step --done`, a bead comment if its state changed,
   `aq finish <id>` when the block is.
 
@@ -195,7 +197,11 @@ it, so don't ask again; it can wait for the next moment that already exists.
 - **quiet-step**: a step you handed him has gone quiet while he is at the desk.
   Look first: `tabs.py list --window B --json` (the freshest tab is where he is),
   recent activity in his T3 threads. If what he is on plausibly belongs to the step,
-  stay silent. Otherwise ask once with `jarvis ask`, naming the step: snag or switch? A snag you clear
+  stay silent. Otherwise ask once with `jarvis ask`, naming the step: snag or switch?
+  Something legit but off the step (a quick admin question) still gets a light
+  reminder card rather than silence: he would rather be nudged than left drifting.
+  Word it as a reminder of what is waiting ("the kick lab is waiting in its
+  thread"), never as a check on whether he is doing it. A snag you clear
   with him. A switch parks the block (`aq park <id>`) and needs no reason; note one
   if he gives it. When the event is marked second, word it differently ("still stuck
   on the Devpost draft, park it?"); after that, park it yourself and bring it to the
