@@ -27,6 +27,7 @@ A collection of custom skills for [Claude Code](https://docs.anthropic.com/en/do
 | ⭐ [jarvis](#peek--jarvis) | A day helper in one pinned thread: plans the morning out loud, does each block with you step by step, speaks first only at a few named moments | `/jarvis` |
 | [settle-sweep](#peek--jarvis) | One line per open T3 thread: settle it, it needs you, or still running | `/settle-sweep` |
 | [thread-explainer](#peek--jarvis) | One page of every open T3 thread, sorted by what each wants from you | `/thread-explainer` |
+| [walkthrough](walkthrough/SKILL.md) | A thread Jarvis launches to go through one thing with you, one item at a time, leaving Jarvis a session report | `/walkthrough` |
 | [attention-queue](attention-queue/SKILL.md) | The day as a queue of one-thing blocks: what Mike is on now, add a block, attach a link, via the `aq` command | "what is Mike on", `aq now` |
 | **Delegate** | | |
 | ⭐ [orchestrate](#orchestrate) | Frontier lead plans, routes, verifies; cheaper Claude/Codex workers execute | `/orchestrate` |
