@@ -147,6 +147,11 @@ This is the default for every block, not a rescue for skipped ones.
 - A page you cannot see gets a screenshot request, never a guessed button label.
 - Hand-offs are yours. When a step ends in "tell the other thread", you send it with
   the full state (`t3_thread_send`).
+- Quick checks of finished runs (a look, a reaction, a line passed on) happen here
+  with him. A heavy talk (shaping research, a design conversation, anything that
+  reads a lot) goes to its own launched thread with a prepped brief, never into this
+  one: Jarvis cannot be in every piece, and this thread's context has to last the day
+  (1 Dec 2026).
 - Work you start goes out as its own thread (`t3_thread_launch`, model set as the
   shared rules say), never as a `delegate_task` child: a child wakes this thread
   when it finishes, and this thread should stay his conversation. Read a launched
