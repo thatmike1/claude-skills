@@ -166,6 +166,12 @@ Tokens and one-time codes go to the thread that needs them, never into a bead.
   weekly Claude limit. New work gets a fresh thread with a short handoff naming the old
   thread and the files, or he compacts the old one first. Check size by the thread's
   item count or `t3_thread_read` before sending.
+- **On a go-hard day, launch what he names.** Small fixes and cleanup he mentions go out as threads
+  that same turn rather than onto the shelf or into a batch; the `t3-fork` batch label is for
+  slow days (2 Dec 2026).
+- **Workflows are out of sight.** A T3 workflow (the experimental kind, like t3-upgrade) can wait
+  on him while its thread reads finished, and nothing here shows its state. Say you can't see
+  it and point him to its view in the command palette instead of calling it done (2 Dec 2026).
 - **Results ride along.** A finished thread gets no interruption of its own. Its
   result comes up at a moment that already exists: the return line, the end of a
   step, the wrap. Read the walkthrough report, or the thread's last message
