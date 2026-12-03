@@ -6,13 +6,13 @@ disable-model-invocation: true
 
 # Arena
 
-Ported from pstack's arena ([cursor/plugins](https://github.com/cursor/plugins), MIT, Lauren Tan) for T3, where every candidate is a child task Mike can open and steer.
+Ported from pstack's arena ([cursor/plugins](https://github.com/cursor/plugins), MIT, Lauren Tan) for T3, where every candidate is a child task you can open and steer.
 
 The arena's shape is **one contract, many candidates, a rubric they never see**. Reach for a sibling when the shape differs:
 
 - different pieces of work split across workers: `/orchestrate`
-- a command that scores each try in seconds: `/swarm`
-- the open question is which approach, before anything can be built: `/council`
+- a command that scores each try in seconds: many cheap tries against that command, not an arena
+- the open question is which approach, before anything can be built: a cross-model council on the approach first
 
 ## 1. Frame
 
