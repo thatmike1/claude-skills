@@ -20,7 +20,6 @@ const SHORT_BLURBS = {
     "cc-audit": "Audit your Claude Code setup — flags anti-patterns with fixes",
     scan: "Query past CC conversations for a date range / project",
     peek: "Read another running CC session's transcript from disk, zero footprint",
-    jarvis: "Ask one session about all your others — what's open, what to touch next",
     "settle-sweep": "One line per open T3 thread: settle it, it needs you, or still running",
     "find-out": "Research orchestrator — picks the surface, fans out, reconciles sources",
     "design-styles": "Frontend aesthetic direction + UX baseline, no per-project setup",
@@ -36,14 +35,14 @@ const SHORT_BLURBS = {
 const SHARED_IMPORT = /\b(?:from|import)\s*\(?\s*["'](?:\.\.?\/)+shared\//;
 
 /** skill -> skill it depends on at runtime (soft dependency, warn only) */
-export const SKILL_DEPENDENCIES = { evening: "morning", jarvis: "peek" };
+export const SKILL_DEPENDENCIES = { evening: "morning" };
 
 /**
  * picker groups, in display order. a skill missing from every group lands in
  * the last one; skills under deprecated/ form their own collapsed group.
  */
 export const CATEGORIES = [
-    { title: "sessions", skills: ["morning", "evening", "scan", "peek", "jarvis", "settle-sweep", "thread-explainer"] },
+    { title: "sessions", skills: ["morning", "evening", "scan", "peek", "settle-sweep", "thread-explainer"] },
     { title: "delegate", skills: ["orchestrate", "arena", "find-out", "gpt-pro"] },
     { title: "think & design", skills: ["goblin", "design-styles", "oocl"] },
 ];
@@ -63,7 +62,6 @@ const GLYPHS = {
     "cc-audit": "✚",
     scan: "⌕",
     peek: "◉",
-    jarvis: "☉",
     "settle-sweep": "✓",
     "live-prompt": "➳",
     "afk-prompt": "☍",

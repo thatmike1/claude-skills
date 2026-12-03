@@ -7,3 +7,9 @@ deprecated/invoice-subjects/config.json
 readout/config.json
 artifact/
 deprecated/warden/config.json
+
+# skills moved to the private skills map; never recreate them here
+jarvis/
+walkthrough/
+attention-queue/
+redline/
