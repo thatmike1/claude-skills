@@ -9,25 +9,14 @@ import { SETUP_FIELDS } from "./setup-fields.js";
  * skills without an entry fall back to a truncated frontmatter description.
  */
 const SHORT_BLURBS = {
-    readout: "Publish session docs to the web — MDX-authored, themed, anchored comments",
     orchestrate: "Frontier lead plans, routes, verifies — cheap Claude/Codex workers execute",
     arena: "Same prompt to N T3 candidates, rubric-ranked, winners grafted into one result",
     morning: "Daily briefing — aggregates CC/Codex sessions, git, memory into a morning plan",
     evening: "End-of-day receipts — proves what actually got done today",
     goblin: "Neurodivergent thought structuring — braindumps, decompose, estimate, decide",
-    "invoice-subjects": "Invoice subjects + newsletter blurb from git history",
-    "ai-cv-scanner": "Mine conversation history for AI experience evidence",
-    "cc-audit": "Audit your Claude Code setup — flags anti-patterns with fixes",
     scan: "Query past CC conversations for a date range / project",
     peek: "Read another running CC session's transcript from disk, zero footprint",
     "settle-sweep": "One line per open T3 thread: settle it, it needs you, or still running",
-    "find-out": "Research orchestrator — picks the surface, fans out, reconciles sources",
-    "design-styles": "Frontend aesthetic direction + UX baseline, no per-project setup",
-    panels: "Engagement style — comic-book layout with severity tags",
-    detective: "Engagement style — debugging as a case log",
-    punchy: "Engagement style — hot-take-first, minimal prose",
-    "live-prompt": "Handoff prompts for attended fresh-instance sessions",
-    "afk-prompt": "Autonomous-run prompts + picking tasks safe to run unattended",
 };
 
 // a static or dynamic relative import of shared/, e.g. from "../../shared/cc-parser.mjs".
@@ -43,34 +32,22 @@ export const SKILL_DEPENDENCIES = { evening: "morning" };
  */
 export const CATEGORIES = [
     { title: "sessions", skills: ["morning", "evening", "scan", "peek", "settle-sweep", "thread-explainer"] },
-    { title: "delegate", skills: ["orchestrate", "arena", "find-out", "gpt-pro"] },
-    { title: "think & design", skills: ["goblin", "design-styles", "oocl"] },
+    { title: "delegate", skills: ["orchestrate", "arena"] },
+    { title: "think & design", skills: ["goblin", "oocl", "wonder-pill"] },
 ];
 
 export const DEPRECATED_DIR = "deprecated";
 
 /** tiny flavor glyph per skill shown in the picker */
 const GLYPHS = {
-    readout: "❖",
     orchestrate: "♬",
     arena: "⚔",
     morning: "☀",
     evening: "☾",
     goblin: "♟",
-    "invoice-subjects": "€",
-    "ai-cv-scanner": "❂",
-    "cc-audit": "✚",
     scan: "⌕",
     peek: "◉",
     "settle-sweep": "✓",
-    "live-prompt": "➳",
-    "afk-prompt": "☍",
-    "find-out": "⌖",
-    "gpt-pro": "✉",
-    "design-styles": "✧",
-    panels: "▦",
-    detective: "☂",
-    punchy: "✸",
 };
 
 /**
