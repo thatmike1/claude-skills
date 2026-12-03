@@ -39,7 +39,7 @@ node <skill-dir>/scripts/gather-context.mjs --mode <repo|global> [--range 1day|3
 
 ### Step 2: Verify ship state
 
-Classify every branch the briefing will mention, before writing any action. Sources: the script's **Branch status** section, then the platform (GitLab MCP `list_merge_requests` filtered by source branch, or `gh pr list --head`) for anything not clearly unpushed.
+Classify every branch the briefing will mention, before writing any action. Sources: the script's **Branch status** section, then your forge (`gh pr list --head`, or the equivalent merge-request query on GitLab or elsewhere) for anything not clearly unpushed.
 
 - **shipped** — MR/PR merged, or upstream gone. Prose context only; no actions.
 - **in review** — MR/PR open. Actions are review-shaped: address comments, watch pipeline, chase reviewer.
@@ -60,7 +60,7 @@ Key synthesis tasks:
 - Add sequencing recommendation and day-fit assessment
 - Flag scope-creep risks with timebox warnings (see goblin patterns)
 
-**Clean slate:** when every stream is shipped/done and yesterday leaves no real actions, pull next work instead — GitLab issues assigned to the user (`my_issues`, state opened; filter to this project in repo mode) plus `bd ready`. Present as a "Next up" section (see output-format) and let the user pick; don't start anything.
+**Clean slate:** when every stream is shipped/done and yesterday leaves no real actions, pull next work instead: open issues assigned to the user on your forge (filter to this project in repo mode), plus `bd ready` if the repo uses beads. Present as a "Next up" section (see output-format) and let the user pick; don't start anything.
 
 Cover every action, not every session. The gathered context is material to select from, not a list to account for — a session that leaves nothing to do today needs no line at all. What must appear is every branch carrying an open action, every decision still owed to someone, and anything settled yesterday that was never written down anywhere.
 

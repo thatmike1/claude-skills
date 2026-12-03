@@ -13,7 +13,7 @@ import { existsSync, readFileSync, readdirSync } from 'fs';
 import { join, dirname, resolve } from 'path';
 import { homedir } from 'os';
 import { fileURLToPath } from 'url';
-import { discoverSessions, parseSessionFile } from '../../shared/cc-parser.mjs';
+import { decodeProjectName, discoverSessions, parseSessionFile } from '../../shared/cc-parser.mjs';
 import { toMarkdown, toSessionView } from '../../shared/cc-format.mjs';
 import { discoverCodexSessions, truncateText as truncateCodexText } from '../../shared/codex-parser.mjs';
 import { collectSubagentParses } from './subagent-context.mjs';
@@ -400,7 +400,7 @@ function gatherMemory(mode, projectPath) {
         const content = readFileSync(memoryFile, 'utf-8').trim();
         if (!content) continue;
 
-        const projectName = dir.replace(/^-home-thatmike1-git-/, '').replace(/-/g, '/');
+        const projectName = decodeProjectName(dir);
         lines.push(`### ${projectName}`);
         lines.push(content);
         lines.push('');

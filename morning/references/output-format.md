@@ -32,7 +32,7 @@ When every stream is shipped and no actions carry over, replace budget/sequence 
 
 Yesterday's streams all shipped. Candidates for today:
 
-1. **[GitLab #N / bd id] [title]** — [one line: why it's a candidate, rough size]
+1. **[issue #N / bd id] [title]** — [one line: why it's a candidate, rough size]
 2. ...
 ```
 
