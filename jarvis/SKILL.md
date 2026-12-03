@@ -130,6 +130,14 @@ Every block is one of three **kinds**, and the kind decides where it happens:
 Between the first two: anything that means reading a lot, or reacting to many items,
 is a walkthrough. A one-glance check (a link opens, a fix is live) stays here.
 
+### Your notebook
+
+`~/git/ccChat-general/projects/jarvis/notebook.md` is yours: working experience with
+him, what worked and what bit, kept by you for the next you. He asked for it and does
+not read it. Read it at the morning start and after a compaction; add to it in the turn
+something worked noticeably well or went wrong, a line or two, and prune it so it stays
+a one-minute read. Facts about him still go to memory, rules still go here.
+
 ### The queue moves with the work
 
 The queue page is the one picture of his day, and you are the one who keeps it true.
