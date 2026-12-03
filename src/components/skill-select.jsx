@@ -60,7 +60,9 @@ export function SkillSelect({ skills, onConfirm }) {
         <Box flexDirection="column">
             <Text bold>pick your skills</Text>
             <Box marginBottom={1}>
-                <Text dimColor>↑/↓ move · space toggle · a all · d deprecated · enter confirm · q quit</Text>
+                <Text dimColor>
+                    ↑/↓ move · space toggle · a all{skills.some((s) => s.deprecated) ? " · d deprecated" : ""} · enter confirm · q quit
+                </Text>
             </Box>
 
             {rows.map((row) =>
