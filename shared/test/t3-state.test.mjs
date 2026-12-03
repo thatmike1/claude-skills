@@ -31,7 +31,7 @@ function seed(threads) {
       last_seen_at TEXT, resume_cursor_json TEXT, runtime_payload_json TEXT);
     CREATE TABLE projection_thread_sessions (thread_id TEXT PRIMARY KEY, status TEXT);
     CREATE TABLE projection_projects (project_id TEXT PRIMARY KEY, title TEXT);
-    INSERT INTO projection_projects VALUES ('p1', 'ccChat-general');
+    INSERT INTO projection_projects VALUES ('p1', 'demo-project');
   `);
 
   for (const t of threads) {

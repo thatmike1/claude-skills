@@ -1,150 +1,49 @@
 # claude-skills
 
-```
- ██████╗██╗      █████╗ ██╗   ██╗██████╗ ███████╗      ███████╗██╗  ██╗██╗██╗     ██╗     ███████╗
-██╔════╝██║     ██╔══██╗██║   ██║██╔══██╗██╔════╝      ██╔════╝██║ ██╔╝██║██║     ██║     ██╔════╝
-██║     ██║     ███████║██║   ██║██║  ██║█████╗  █████╗███████╗█████╔╝ ██║██║     ██║     ███████╗
-██║     ██║     ██╔══██║██║   ██║██║  ██║██╔══╝  ╚════╝╚════██║██╔═██╗ ██║██║     ██║     ╚════██║
-╚██████╗███████╗██║  ██║╚██████╔╝██████╔╝███████╗      ███████║██║  ██╗██║███████╗███████╗███████║
- ╚═════╝╚══════╝╚═╝  ╚═╝ ╚═════╝ ╚═════╝ ╚══════╝      ╚══════╝╚═╝  ╚═╝╚═╝╚══════╝╚══════╝╚══════╝
-```
+[![CI](https://github.com/thatmike1/claude-skills/actions/workflows/ci.yml/badge.svg)](https://github.com/thatmike1/claude-skills/actions/workflows/ci.yml)
 
-> **The installer is a React app. In the terminal. Using [ink](https://github.com/vadimdemedes/ink). Because we can.**
->
-> Web. Mobile. Desktop. **Terminal.** The React world domination arc is complete.
-
-A collection of custom skills for [Claude Code](https://docs.anthropic.com/en/docs/claude-code). Each skill is a self-contained directory that can be installed independently.
-
-## Skills
-
-| Skill | What it does | Invoke |
-|---|---|---|
-| **Sessions** | | |
-| [morning](#morning--evening) | Daily briefing: yesterday's context, today's plan with estimates | `/morning`, `/morning global week` |
-| [evening](#morning--evening) | End-of-day receipts: what actually got done today | `/evening` |
-| [scan](#scan) | Ask any question about your past Claude Code conversations | `/scan` |
-| ⭐ [peek](#peek--jarvis) | Read another running session's transcript from disk, zero footprint | `/peek live`, `/peek <id> --last 6` |
-| ⭐ [jarvis](#peek--jarvis) | A day helper in one pinned thread: plans the morning out loud, does each block with you step by step, speaks first only at a few named moments | `/jarvis` |
-| [settle-sweep](#peek--jarvis) | One line per open T3 thread: settle it, it needs you, or still running | `/settle-sweep` |
-| [thread-explainer](#peek--jarvis) | One page of every open T3 thread, sorted by what each wants from you | `/thread-explainer` |
-| [walkthrough](walkthrough/SKILL.md) | A thread Jarvis launches to go through one thing with you, one item at a time, leaving Jarvis a session report | `/walkthrough` |
-| [attention-queue](attention-queue/SKILL.md) | The day as a queue of one-thing blocks: what Mike is on now, add a block, attach a link, via the `aq` command | "what is Mike on", `aq now` |
-| **Delegate** | | |
-| ⭐ [orchestrate](#orchestrate) | Frontier lead plans, routes, verifies; cheaper Claude/Codex workers execute | `/orchestrate` |
-| [find-out](#find-out) | Research orchestrator: picks the surface, fans out, reconciles sources | `/find-out` |
-| [gpt-pro](#gpt-pro) | Put a question to ChatGPT's Pro model from your agent session: it packs the prompt and context, you paste and copy back | `/gpt-pro` |
-| [arena](#arena) | Same prompt to three T3 child candidates, ranked against a rubric written first, winners grafted into one result | `/arena` |
-| **Feedback** | | |
-| [redline](redline/SKILL.md) | Work through the notes left on a running app with the redline Firefox extension | `/redline`, "read the feedback" |
-| **Think & design** | | |
-| [goblin](#goblin) | Neurodivergent thought structuring: compile, decompose, estimate, decide | `/goblin`, `/goblin decompose` |
-| [wonder-pill](#wonder-pill) | Divergent ideation: invert the hidden assumptions, branch them, render the thought-space as a local map | `/wonder`, "help me brainstorm" |
-
-<details>
-<summary><b>Deprecated (8)</b> — kept in <code>deprecated/</code>, still installable, no longer recommended</summary>
-
-| Skill | What it was | Why it is here |
-|---|---|---|
-| live-prompt, afk-prompt | Handoff prompts for a fresh instance, attended or unattended | Superseded by Matt Pocock's `/handoff` |
-| cc-audit | Audit a Claude Code setup for anti-patterns | One-off; checks never revisited against current Claude Code |
-| ai-cv-scanner | Mine conversation history for AI-experience questionnaire answers | Built for one questionnaire, which is done |
-| invoice-subjects | Czech freelancer invoice subjects from git history | Only useful with the exact setup it was written against |
-| panels, detective, punchy | Rotating response styles for ADHD reading | The novelty was the point, and it wore off |
-
-See [`deprecated/README.md`](deprecated/README.md). The installer lists them under a collapsed group (`d` to expand).
-</details>
+Skills and scripts I use to run several Claude Code and Codex agents at once: reading what other sessions are doing, sorting open threads by what they need from me, and handing work to cheaper models with the verification built in. Each skill is a self-contained folder you can install on its own.
 
 ## Highlights
 
-### peek / jarvis
+**peek** reads another running session's transcript straight from disk, so the session being watched never knows. `peek live` lists what is running right now across Claude Code, Codex and Antigravity (project, how long it has been quiet, last exchange), and `peek <id> --last 6` reads one. Every render ends with a `--since N` cursor, so a coach session can follow a driver session without touching it. Processes are joined to their sessions through open file descriptors where the OS allows, which makes the live roster exact rather than a guess from timestamps.
 
-Every Claude Code session writes its transcript to disk as it goes, and reading that file is invisible to the session that owns it. **peek** is the tool: `peek live` lists the sessions running right now (project, quiet-for, session id, last exchange), `peek <id> --last 6` reads one, and every render ends with a `--since N` cursor so you can follow a session incrementally. Peek before you `SendMessage` another session and you skip the ask-then-instruct round trip; run a coach session that peeks a driver session and the driver's transcript stays clean.
+**thread-explainer** turns every open [T3 Code](https://github.com/pingdotgg/t3code) thread into one local page, sorted into lanes by what each thread wants from you (answer it, look then answer, your move, running, nothing to do). It reads T3's own database read-only, the agent judges each thread, and a thread you have dealt with stays hidden until it moves again. **settle-sweep** is the one-line-per-thread version for a quick pass.
 
-**jarvis** is a day helper that lives in one pinned T3 Code thread. Blocks rarely stall on forgetting; they stall on a snag at the first step with nobody there to clear it, so Jarvis does each block with you: it cuts it into steps, opens the page, puts the file on your clipboard, rechecks prepared text, and hands work to other threads itself. Each morning it proposes the day out loud and you correct it. A small watcher wakes it at a few named moments (you sat back down, a handed step went quiet, a fixed time is near), and only then does it put one line in big type on screen and read it aloud. It replaces the earlier sidekick Jarvis and Warden, both kept in `deprecated/`. It is tied to this setup: the attention queue, a local Kokoro voice, a GTK overlay and a Firefox tab bridge.
+**orchestrate** is a reference design for multi-agent delegation with the economics built in. The session model plans, routes and verifies but does not implement; each piece goes to the cheapest model that clears its bar, Claude subagents or Codex workers. Every dispatch is a self-contained ticket with a declared write set, parallel work needs provably disjoint write sets, and a blind verifier gets the original task verbatim, never the worker's account of it. Routing comes from a bundled table of measured cost per finished task, not price per token.
 
-**thread-explainer** is the one-shot version for when you never opened a Jarvis: it reads every open T3 thread from T3's own database (read-only), the agent judges what each wants from you, and you get one local page of colour-blocked lanes (answer it, look then answer, your move, look at it, running, nothing to do), numbered by sidebar position. A thread you have dealt with hides from its menu until it moves again. Needs T3 Code with Orchestrator V2 and Node 22.
+## Skills
 
-### orchestrate
+| Skill | What it does | Needs |
+|---|---|---|
+| **Sessions** | | |
+| [peek](peek/SKILL.md) | Read another running session's transcript from disk, zero footprint | Node 22 |
+| [scan](scan/SKILL.md) | Answer a question about your past Claude Code conversations | Node 22; [cc-browse](https://github.com/thatmike1/cc-browse) optional, makes search ~60x faster |
+| [thread-explainer](thread-explainer/SKILL.md) | One page of every open T3 thread, sorted by what each wants from you | Node 22, T3 Code |
+| [settle-sweep](settle-sweep/SKILL.md) | One line per open T3 thread: settle it, it needs you, or still running | Node 22, T3 Code |
+| [morning](morning/SKILL.md) | Daily briefing from yesterday's sessions, git and notes, with a plan | Node 22 |
+| [evening](evening/SKILL.md) | End-of-day receipts: what actually got done, with wall-clock time shared fairly across parallel sessions | Node 22, morning |
+| **Delegate** | | |
+| [orchestrate](orchestrate/SKILL.md) | Lead plans, routes and verifies; cheaper Claude or Codex workers execute | Codex CLI optional |
+| [arena](arena/SKILL.md) | Same prompt to three candidates, ranked against a rubric written first, the best parts grafted into one result | T3 Code |
+| **Think and design** | | |
+| [oocl](oocl/SKILL.md) | Recompose a page stuck in a narrow centred column so the width carries content | nothing |
+| [goblin](goblin/SKILL.md) | Thought structuring: braindump to tasks, decompose, estimate, decide | nothing |
+| [wonder-pill](wonder-pill/SKILL.md) | Divergent ideation: invert the hidden assumptions, branch them, render the map as a local page | Node 22 |
 
-Multi-agent delegation with the economics built in. The session model becomes the conductor — it plans, routes, and verifies but does not implement; implementation goes to the cheapest model that clears the task's quality bar (Claude subagents, or OpenAI Codex CLI workers when installed and consented).
+arena is adapted from [pstack's arena](https://github.com/cursor/plugins) and wonder-pill from [ara-mkr/Wonder-Pill](https://github.com/ara-mkr/Wonder-Pill), both MIT, with their notices kept in the skill folders. goblin is inspired by [goblin.tools](https://goblin.tools). morning, evening, orchestrate, arena, goblin and wonder-pill work but are not in my daily rotation any more.
 
-- **Routing by measured data, not vibes** — bundles a model × reasoning-effort comparison table (cost per finished task, tokens per task) plus a `refresh.py` that syncs it from a canonical model map kept outside this repo
-- **Delegation tickets** — every dispatch is a self-contained 7-section ticket with a declared write set; parallel work requires provably disjoint write sets
-- **Blind verification** — a fresh-context verifier gets the original task verbatim, never the worker's narrative, and assumes the work is broken until proven otherwise
-- **Durable state** — a ledger file survives compaction and restarts; escalation and retries follow one precedence table
-- Ships three subagent definitions (`orchestra-scout` / `orchestra-worker` / `orchestra-verifier`) which the installer places in `~/.claude/agents/`
+## The rest of the setup
 
-<details>
-<summary><b>morning / evening</b></summary>
+These are the general parts of a larger private setup: a day helper that lives in one pinned thread and plans the day out loud, an attention queue of one-thing blocks, on-page feedback notes left on running apps for agents to work through, and about 60 skills shared by Claude Code and Codex from one manifest. More at [thatmike1.dev](https://thatmike1.dev).
 
-Bookends for the workday.
+## Engineering notes
 
-- **morning** plans the day forward: aggregates yesterday's Claude Code conversations, Codex sessions, git history, and memory files into a plan with checkboxes, time estimates, and sequencing. Repo mode (deep single-project) or global mode (cross-project). Flexible ranges — yesterday, 3 days, week.
-- **evening** proves the day backward: today's sessions, commits, and issue-tracker activity as an honest accomplishment log. Built for the "I did nothing today" feeling — it shows the receipts.
-</details>
-
-<details>
-<summary><b>scan</b></summary>
-
-Question-driven search over your Claude Code history. Where morning builds a fixed daily plan, scan answers a specific question: "find where I said X", "what did I do in project Y this week", "recap that migration". Searches full message bodies (keyword/regex), lists sessions as an index, or dumps per-session digests, then reasons over the result. Subagent transcripts count as part of their parent session, so delegated work is searchable too.
-
-Install [cc-browse](https://github.com/thatmike1/cc-browse) and search gets an accelerator for free: it keeps the same logs in a SQLite index, which drops a corpus-wide search from ~20s to ~0.3s and adds semantic search (`--mode semantic|both`). Entirely optional — without it everything falls back to the pure-Node scan.
-</details>
-
-<details>
-<summary><b>find-out</b></summary>
-
-A research orchestrator for open-ended questions where *choosing the research surface* is part of the work — current web, external docs, your own conversation history, authenticated sources. It picks surfaces, fans the question out across them, and reconciles what comes back rather than trusting one source. Search and page reads route through the token-cheap `oc` CLI by default, falling back to `WebSearch` when a query needs domain filtering.
-
-Deliberately narrow: ordinary codebase, issue-tracker or history lookups with a known local source should use the local tool directly, even when you say "find out" or "dig into".
-</details>
-
-<details>
-<summary><b>gpt-pro</b></summary>
-
-Typed messages in ChatGPT's Chat mode are metered apart from the Codex allowance, and Chat carries the Pro model and image generation. This skill turns that into a lane your agent can use without automating the browser. The agent writes a self-contained prompt, zips the context, puts the prompt on your clipboard and opens the folder for the drag. You paste, attach and send in whatever ChatGPT window you already have open, then click Copy on the answer, and the agent reads it off the clipboard into the run folder.
-
-Good for a second opinion on a plan from another model family, big divergent idea runs, self-contained 3D or math-heavy code, and images. Every run is a folder (`gpt-pro/<date>-<slug>/` with `prompt.md`, `answer.md`, `context/`, `returned/`) inside the project it belongs to, so a chained run feeds on the previous answer without you re-pasting anything. Clipboard support: `wl-copy`, `xclip`, `pbcopy`.
-</details>
-
-<details>
-<summary><b>arena</b></summary>
-
-For an artifact where one attempt would lock in the wrong shape. Before anything runs, the lead writes a rubric of 3 to 6 gradeable criteria and one prompt (the contract). Three candidates get that same prompt as T3 child tasks, each in its own worktree with its model chosen per seat, and none of them sees the rubric. A judge from a different model family scores them, the lead picks a base, grafts the one or two things worth keeping from the others, verifies in the real tree and records what was rejected and why. Ported from [pstack's arena](https://github.com/cursor/plugins) (MIT). Needs T3 Code with Orchestrator V2; `arena/references/worked-example.md` is a full run.
-</details>
-
-<details>
-<summary><b>goblin</b></summary>
-
-Thought structuring inspired by [goblin.tools](https://goblin.tools). Four modes:
-
-- **compile** — braindump in, structured tasks out (no limbo items)
-- **decompose** — break overwhelming tasks into steps (spiciness dial 1-4)
-- **estimate** — realistic time estimates with ADHD-aware multipliers
-- **decide** — break analysis paralysis with a recommendation (always picks a side)
-</details>
-
-<details>
-<summary><b>wonder-pill</b></summary>
-
-Ported from [ara-mkr/Wonder-Pill](https://github.com/ara-mkr/Wonder-Pill) (MIT, attribution and
-licence kept in the skill directory). Brainstorming that refuses to hand over a shortlist: it names
-3-5 load-bearing assumptions inside the request, inverts each one into a what-if that has an actual
-hook, branches those outward through fixed dimensions, keeps the discarded threads with their cause
-of death, and does not rank anything at the end.
-
-Two stages are rewritten for Claude Code, which has neither of the claude.ai host tools the original
-leans on. Intake asks its three questions as plain text instead of a tappable-options widget, and the
-map is written as a standalone html file into `<repo>/wonder-pill/` and opened with `xdg-open`
-instead of rendering inline through the Visualizer. `scripts/render-map.mjs` injects the nodes and
-edges into a static shell that carries its own light and dark palettes: drag to pan, zoom between
-0.3 and 1.4, click a node for its gut-check, node types told apart by border style rather than
-colour, dashed cross-links where two branches hit the same tension.
-</details>
+- `shared/` holds transcript parsers for Claude Code, Codex and Antigravity plus a reader for T3 Code's state, with the facts the formats do not advertise written down in [CLAUDE.md](CLAUDE.md): a subagent's transcript records its parent's session id, so identity comes from the file path, and workflow folders nest exactly one level.
+- `pnpm test` runs 100+ tests over the parsers and the T3 readers, plus a check that no skill file names a person or a private path. CI runs it on every push.
+- Skill scripts are Node ESM with zero npm dependencies, so a copied skill folder runs as is.
 
 ## Install
-
-Requires Node.js 22+ and pnpm 12.15.0 for the installer (an [ink](https://github.com/vadimdemedes/ink) app). The skills themselves need no pnpm install, with one exception: the deprecated readout compiles MDX and carries its own `package.json`.
 
 ```bash
 git clone https://github.com/thatmike1/claude-skills.git
@@ -152,36 +51,15 @@ cd claude-skills
 node install.mjs
 ```
 
-First run installs the installer's pnpm dependencies automatically. The installer:
+The installer is a React app in the terminal, built with [ink](https://github.com/vadimdemedes/ink), because we can. It needs Node 22+ and pnpm, and installs its own dependencies on first run. It finds every folder with a `SKILL.md`, asks whether to symlink (edits here stay live) or copy (standalone, with the `shared/` parsers copied alongside), runs setup for skills that need it, and installs into `~/.claude/skills/`, plus any subagent definitions a skill ships into `~/.claude/agents/`. `node install.mjs --dry-run` previews without writing.
 
-1. Discovers every directory with a `SKILL.md` (root and `deprecated/`) and shows them grouped by category
-2. Asks whether to **symlink** (edits here update the skill) or **copy** (standalone; also copies the `shared/` parser helpers)
-3. Runs setup for skills that need configuration (morning asks for git author and repo directory)
-4. Installs to `~/.claude/skills/`, and copies any `agents/*.md` a skill ships into `~/.claude/agents/`
-
-Restart Claude Code afterwards. `node install.mjs --dry-run` previews without writing.
-
-### Manual install
-
-Symlink or copy any skill directory to `~/.claude/skills/`:
+Or by hand:
 
 ```bash
-ln -s /path/to/claude-skills/morning ~/.claude/skills/morning     # symlink: edits in the repo are live
-cp -r /path/to/claude-skills/goblin ~/.claude/skills/goblin         # copy: standalone
+ln -s /path/to/claude-skills/peek ~/.claude/skills/peek      # symlink
+cp -r /path/to/claude-skills/goblin ~/.claude/skills/goblin  # copy
 ```
 
-For skills that need config, copy the example and fill it in: `cp morning/config.json.example morning/config.json`.
+## Licence
 
-## Skill anatomy
-
-```
-<skill>/
-  SKILL.md               # instructions + YAML frontmatter; short, with detail pushed into references/
-  plugin.json            # optional package metadata
-  config.json.example    # template for user-specific config (config.json is gitignored)
-  references/            # detailed docs split by topic/mode
-  scripts/               # node.js utilities for deterministic work, no npm deps
-  agents/                # optional subagent definitions, copied to ~/.claude/agents on install
-```
-
-Shared conversation parsers (Claude Code + Codex JSONL discovery) live in `shared/` and are imported by morning, evening, scan and peek as `../../shared/*.mjs`. They enumerate sessions by listing `~/.claude/projects` directly and pick up each session's subagent transcripts along with it.
+[MIT](LICENSE). arena and wonder-pill keep their upstream MIT notices.
