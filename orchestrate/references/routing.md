@@ -13,9 +13,9 @@ to spend a quota, launch an unattended run or override a model choice.
 | Bulk under a Codex lead | GPT-6.1 Terra: low for reads, medium for clearly specified small changes; lead reviews changes |
 | Bulk under a Claude lead | Haiku 5.5 medium; high or xhigh for harder reads; keep tickets short |
 | Research and reading sweeps under a Claude lead | Sonnet 5.5 high |
-| Hard open or high-stakes decisions | Agree a council with Mike before starting |
+| Hard open or high-stakes decisions | Agree a council with the user before starting |
 
-Astra and Fable are used when Mike chooses them. Fable workers use medium.
+Astra and Fable are used when the user chooses them. Fable workers use medium.
 Luna is reserved for huge trivial sieves. Max and ultra require a concrete reason.
 The specific Terra bulk-read exception above does not make low the general default.
 A small edit following an existing interface pattern is implementation, not a new design.
