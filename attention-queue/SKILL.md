@@ -33,6 +33,8 @@ Since 17 Nov 2026 he types thoughts onto a **dump shelf** on the page: a title, 
 
 Never show or mention how long an item has sat in the dump: he expects an age on it to make him avoid it.
 
+**Ready to launch** is a separate shelf: beads labelled `queue` that nobody has claimed (`aq list` → `ready`, with each bead's home, `runs on:` line, spec and `launch` line). They are specced work, not thoughts, so a planning pass leaves them alone and never dumps them. The page starts nothing: he copies a launch line ("launch <bead id>: <title>") to Jarvis, and the bead leaves the shelf once it is claimed or closed.
+
 The page also shows today's day plan from the Everything app (`Days/<date>`) with a "Dump it" per line; lines he sends over carry `fromPlan`. `aq dump "title" [--description d]` puts something on the shelf for him. `aq undump <id>` sends a block back.
 
 **Beside him: the second lane.** Work that goes on without his attention sits in a lane at the foot of the block card, off his clock, so he can start the next block. Two kinds:
@@ -46,7 +48,7 @@ The page also shows today's day plan from the Everything app (`Days/<date>`) wit
 
 ```
 aq now        # mode (block, break, idle, empty), the block he is on with spentMin, plannedMin, untilAbout, and the next one
-aq list       # the whole day: upcoming with estimated times and positions, dumped, parked (waitingOn, runsBeside), finished
+aq list       # the whole day: upcoming with estimated times and positions, dumped, parked (waitingOn, runsBeside), finished, ready
 aq log        # every change with time and who made it; aq report gives planned against real minutes per block
 ```
 
