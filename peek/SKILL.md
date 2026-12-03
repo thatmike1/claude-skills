@@ -37,7 +37,7 @@ Every render ends with `# next: --since N`. Pass that back on the next call and
 you get only the new messages, which is how you follow a session over time
 without re-reading it. `--thinking` adds the model's thinking blocks;
 `--max 0` lifts the per-message truncation. A Codex row shows the model from
-the rollout's turn context, so a warden on Astra reads `codex gpt-6-astra`.
+the rollout's turn context, so a worker on Astra reads `codex gpt-6-astra`.
 
 ## T3 Code threads
 
@@ -125,4 +125,4 @@ heuristic. The transcript is
 `brain/<id>/.system_generated/logs/transcript_full.jsonl`, the title is
 `annotations/<id>.pbtxt`, and the workspace comes out of the metadata blob in
 `conversations/<id>.db`. `conversation_summaries.db` looks like the obvious
-index and is not — on this machine it stopped being written on 31 August 2026.
+index and is not: it can stop being written while sessions go on, so it goes stale.
