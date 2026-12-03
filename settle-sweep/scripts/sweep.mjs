@@ -31,7 +31,7 @@ threads.forEach((t, i) => {
   const quiet = duration(Date.now() - Date.parse(t.updatedAt));
   console.log(`[${i + 1}] "${t.title}" · ${t.provider} ${t.model} · ${t.status} · quiet ${quiet} · ${t.project}`);
   console.log(`    ${threadLink(t.threadId) || `thread ${t.threadId}`}`);
-  if (words.user) console.log(`    mike/last ask: ${words.user}`);
+  if (words.user) console.log(`    user/last ask: ${words.user}`);
   if (words.assistant) console.log(`    agent/last words: ${words.assistant}`);
   console.log('');
 });

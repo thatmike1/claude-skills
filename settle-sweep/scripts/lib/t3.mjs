@@ -95,7 +95,7 @@ export function threadForSession(nativeId) {
  */
 export function lastWords(threadId, max = 600) {
   // T3 files its own notices (a delegated task finished, a scheduled run fired)
-  // as user messages created by an agent; they are not Mike talking
+  // as user messages created by an agent; they are not the user talking
   const pick = role => query(`
     SELECT payload_json, created_at FROM orchestration_v2_projection_messages
      WHERE thread_id = ? AND role = ? AND streaming = 0
