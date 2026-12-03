@@ -12,7 +12,7 @@
     },
     "scripts": {
         "start": "node install.mjs",
-        "test": "node --test \"shared/test/*.test.mjs\""
+        "test": "node --test \"shared/test/*.test.mjs\" \"settle-sweep/scripts/test/*.test.mjs\" \"thread-explainer/scripts/test/*.test.mjs\""
     },
     "dependencies": {
         "cfonts": "^3.3.0",
