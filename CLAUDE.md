@@ -7,22 +7,18 @@ A collection of custom skills for Claude Code and compatible agent harnesses.
 ```
 install.mjs              — installer entry: env guards, pnpm self-bootstrap, loads src/app.jsx via tsx
 src/                      — installer ink (React terminal) app: components/ (UI screens), lib/ (discovery, install, setup writers)
-morning/                  — daily briefing skill (CC + Codex session parsing)
-evening/                  — end-of-day receipts: what actually got done today (reuses morning's gather script)
-goblin/                   — neurodivergent thought structuring (compile/decompose/estimate/decide)
-wonder-pill/              — divergent ideation (assumption audit -> inverted what-ifs -> local html mind map); ported from ara-mkr/Wonder-Pill, MIT
-invoice-subjects/         — invoice subject + newsletter generator from git history
-ai-cv-scanner/            — mine conversation history for AI experience evidence
-cc-audit/                 — audit CC setup and usage patterns, flag anti-patterns
-live-prompt/              — write handoff prompts for attended fresh-instance sessions (collaborative / off-the-leash)
-afk-prompt/               — write autonomous-run prompts + pick tasks safe to run unattended
-peek/                     — read another running CC session's transcript from disk (live roster via /proc + session-env, incremental --since cursor)
-jarvis/                   — day helper in one pinned T3 thread: spoken morning start, blocks done together step by step, watcher events; CLI and watcher live in ccChat-general/projects/jarvis
+peek/                     — read another running session's transcript from disk (live roster via /proc + session-env, incremental --since cursor)
+scan/                     — answer a question about past Claude Code conversations for a date range or project
 settle-sweep/             — one line per open T3 thread: settle / needs you / running (reads T3's sqlite, agent judges)
 thread-explainer/         — one page of every open T3 thread sorted by what each wants (gather from T3's sqlite, agent judges, build the page)
-gpt-pro/                  — hand-carried ChatGPT Pro runs: prompt + packed context to the clipboard, answer back from it, run folders per project
+morning/                  — daily briefing skill (CC + Codex session parsing)
+evening/                  — end-of-day receipts: what actually got done today (reuses morning's gather script)
+orchestrate/              — frontier lead plans, routes and verifies, cheaper workers execute; a reference design
 arena/                    — same prompt to N T3 child candidates, rubric written before they run, pick a base, graft the rest; ported from cursor/plugins pstack, MIT
-shared/                   — Claude Code + Codex JSONL discovery, parsing, search; imported by morning, evening, scan, peek, cc-audit, ai-cv-scanner
+goblin/                   — neurodivergent thought structuring (compile/decompose/estimate/decide)
+oocl/                     — recompose pages stuck in a narrow centred column so the width carries content
+wonder-pill/              — divergent ideation (assumption audit -> inverted what-ifs -> local html mind map); ported from ara-mkr/Wonder-Pill, MIT
+shared/                   — Claude Code, Codex and Antigravity JSONL discovery, parsing, search, plus T3 Code's state; imported by morning, evening, scan, peek, settle-sweep
 ```
 
 ## Skill Format
@@ -62,13 +58,15 @@ Skills that need user-specific values (API keys, git author, repo paths) use a `
 An ink (React terminal) app. `install.mjs` is a thin entry (Node 22+ guard, TTY guard, pnpm self-bootstrap, tsx JSX loading); the app lives in `src/`. It handles:
 - Skill auto-discovery — scans repo dirs for `SKILL.md`, no hardcoded list (new skills appear automatically)
 - Checkbox multi-select with installed markers, symlink vs copy install to `~/.claude/skills/`
-- Per-skill setup forms driven by field definitions in `src/lib/setup-fields.js` (morning: git author/repos, invoice-subjects: repo list)
+- Per-skill setup forms driven by field definitions in `src/lib/setup-fields.js` (morning: git author and repos)
 - Installing `shared/` alongside when a selected skill imports from it (copy mode would otherwise break `../../shared/*.mjs` imports)
 - Removing existing installs before re-installing
 
 ## Testing
 
-Scripts can be tested directly:
+`pnpm test` runs every suite: the shared parsers, settle-sweep, thread-explainer, and a check that no `SKILL.md` names a person or a private path. CI runs it on every push.
+
+Scripts can also be run directly:
 ```bash
 node morning/scripts/parse-cc-sessions.mjs --from 2026-05-11 --to 2026-05-12
 node morning/scripts/parse-codex-sessions.mjs --from 2026-05-11 --to 2026-05-12
@@ -78,7 +76,4 @@ node shared/cc-parser.mjs --from 2026-05-11 --to 2026-05-12
 node shared/cc-search.mjs "search term" --global --limit 5
 node shared/cc-search.mjs "search term" --global --no-accelerate   # force the pure-Node scan
 node shared/codex-parser.mjs --from 2026-05-11 --to 2026-05-12
-node ai-cv-scanner/scripts/build-index.mjs
-node ai-cv-scanner/scripts/scan-setup.mjs
-node ai-cv-scanner/scripts/build-index.mjs | node ai-cv-scanner/scripts/extract-evidence.mjs
 ```
