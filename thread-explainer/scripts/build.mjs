@@ -2,7 +2,7 @@
 /**
  * build — join a run's facts (from gather.mjs) and the agent's judgments into
  * one self-contained page, written into the run folder and to latest.html one
- * level up. That stable address matters: the page keeps the threads he hid in
+ * level up. That stable address matters: the page keeps the threads the user hid in
  * localStorage, which a browser keys by the file's address.
  *
  *   node build.mjs <run folder> [shell-<name>.html]

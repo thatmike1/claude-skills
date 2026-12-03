@@ -115,18 +115,18 @@ const latestRun = db.prepare(`
   SELECT status, requested_at, completed_at FROM orchestration_v2_projection_runs
    WHERE thread_id = ? ORDER BY ordinal DESC LIMIT 1`);
 // T3 files its own notices (a delegated task finished, a scheduled run fired)
-// as user messages created by an agent; they are not Mike talking
+// as user messages created by an agent; they are not the user talking
 const HUMAN = `(role = 'assistant' OR json_extract(payload_json, '$.createdBy') = 'user')`;
 const messages = db.prepare(`
   SELECT role, created_at, payload_json FROM orchestration_v2_projection_messages
    WHERE thread_id = ? AND streaming = 0 AND role IN ('user', 'assistant') AND ${HUMAN}
    ORDER BY created_at DESC LIMIT ?`);
-const mikeMessages = db.prepare(`
+const userMessages = db.prepare(`
   SELECT created_at, payload_json FROM orchestration_v2_projection_messages
    WHERE thread_id = ? AND role = 'user' AND json_extract(payload_json, '$.createdBy') = 'user'
      AND length(json_extract(payload_json, '$.text')) > 20
    ORDER BY created_at DESC LIMIT ?`);
-// the agent's longest reply to one of his messages is where it answered him;
+// the agent's longest reply to one of the user's messages is where it answered;
 // the short ones around it are progress lines
 const answerTo = db.prepare(`
   SELECT created_at, payload_json FROM orchestration_v2_projection_messages
@@ -167,17 +167,18 @@ const threads = open.map(t => {
   }));
   const first = firstUser.get(t.id);
   const firstText = first ? String(parse(first.payload_json).text || '') : '';
-  // a Jarvis thread runs for a day or more, plans and hands off; its tail alone misleads
-  const jarvis = /^\s*[$/]jarvis\b/i.test(firstText);
-  const mine = mikeMessages.all(t.id, jarvis ? 4 : 2);
+  // a long-running helper thread (started with /jarvis) runs for a day or more,
+  // plans and hands off; its tail alone misleads
+  const helper = /^\s*[$/]jarvis\b/i.test(firstText);
+  const mine = userMessages.all(t.id, helper ? 4 : 2);
   const exchanges = mine.map((m, i) => {
     const until = i === 0 ? '9999' : mine[i - 1].created_at;
     const reply = answerTo.get(t.id, m.created_at, until);
     return {
       at: m.created_at,
-      mike: clip(parse(m.payload_json).text, jarvis ? 3500 : 1500),
+      user: clip(parse(m.payload_json).text, helper ? 3500 : 1500),
       replyAt: reply?.created_at || null,
-      reply: reply ? clip(strip(parse(reply.payload_json).text), jarvis ? 3000 : 1500) : '',
+      reply: reply ? clip(strip(parse(reply.payload_json).text), helper ? 3000 : 1500) : '',
     };
   }).reverse();
   const lastAssistant = [...recent].reverse().find(m => m.role === 'assistant');
@@ -199,14 +200,14 @@ const threads = open.map(t => {
     snoozed: t.snoozed,
     createdAt: t.createdAt,
     lastActivity: new Date(activity).toISOString(),
-    // he wrote last and nothing answered yet
-    lastWordIsMike: Boolean(lastUser && (!lastAssistant || ms(lastUser.at) > ms(lastAssistant.at))),
+    // the user wrote last and nothing answered yet
+    lastWordIsUser: Boolean(lastUser && (!lastAssistant || ms(lastUser.at) > ms(lastAssistant.at))),
     firstAsk: clip(firstText, 700),
-    jarvis,
-    // his last real messages and the agent's main answer to each, oldest first
+    helper,
+    // the user's last real messages and the agent's main answer to each, oldest first
     exchanges,
     recent,
-    // only running children change what a thread wants; counts of the rest are noise to him
+    // only running children change what a thread wants; counts of the rest are noise
     children: { running: kids.filter(k => RUNNING.includes(k.status)).map(k => k.title) },
     artifacts,
     pullRequest: t.linkedPullRequest,
@@ -241,28 +242,28 @@ const wrap = text => String(text).split('\n').flatMap(line => {
   return [...out, rest];
 }).join('\n');
 
-/** one thread as text for the judging agent, his words before the tail. */
+/** one thread as text for the judging agent, the user's words before the tail. */
 function section(t) {
-  const facts = [t.project, t.jarvis && 'Jarvis thread', t.status, t.pinned && 'pinned', `last activity ${when(t.lastActivity)}`];
+  const facts = [t.project, t.helper && 'long-running helper thread', t.status, t.pinned && 'pinned', `last activity ${when(t.lastActivity)}`];
   const lines = [`## ${t.sidebarIndex} · ${t.title}`, '', `id ${t.threadId} · ${facts.filter(Boolean).join(' · ')}`];
-  if (t.lastWordIsMike) lines.push('He wrote last and nothing has answered him yet.');
+  if (t.lastWordIsUser) lines.push('The user wrote last and nothing has answered yet.');
   if (t.children.running.length) lines.push(`Delegated agents still running: ${t.children.running.join('; ')}`);
   if (t.pullRequest) lines.push(`Pull request: ${t.pullRequest.url || JSON.stringify(t.pullRequest)}`);
   if (t.artifacts.length) {
     lines.push('Pages and files in its replies:');
     for (const a of t.artifacts) lines.push(`- ${a.ref}${a.exists === false ? ' (missing on disk)' : ''}`);
   }
-  lines.push('', '### His first message', '', wrap(t.firstAsk));
+  lines.push('', '### The user\'s first message', '', wrap(t.firstAsk));
   const seen = new Set();
   for (const e of t.exchanges) {
     seen.add(e.at).add(e.replyAt);
-    lines.push('', `### Mike, ${when(e.at)}`, '', wrap(e.mike));
+    lines.push('', `### The user, ${when(e.at)}`, '', wrap(e.user));
     if (e.reply) lines.push('', `### Its main answer, ${when(e.replyAt)}`, '', wrap(e.reply));
   }
   const tail = t.recent.filter(m => !seen.has(m.at));
   if (tail.length) {
     lines.push('', '### Its latest messages');
-    for (const m of tail) lines.push('', `#### ${m.role === 'user' ? 'Mike' : 'agent'}, ${when(m.at)}`, '', wrap(m.text));
+    for (const m of tail) lines.push('', `#### ${m.role === 'user' ? 'the user' : 'agent'}, ${when(m.at)}`, '', wrap(m.text));
   }
   return lines.join('\n');
 }

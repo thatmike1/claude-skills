@@ -1,11 +1,11 @@
 ---
 name: thread-explainer
-description: A page of every open T3 Code thread, sorted into lanes by what each one wants from Mike, read straight from T3's own database. Use when he asks for the thread explainer, what his open threads want from him, or to catch up on all of them at once.
+description: A page of every open T3 Code thread, sorted into lanes by what each one wants from the user, read straight from T3's own database. Use when the user asks for the thread explainer, what their open threads want from them, or to catch up on all of them at once.
 ---
 
 # thread explainer
 
-Mike fires threads as ideas arrive, then comes back and cannot tell what each one wants. The page answers that per thread in one line he can act on, sorted into lanes and numbered by sidebar position, so Ctrl and the number jumps straight to it. You do the judging; the scripts collect and lay out.
+Threads get fired as ideas arrive, and coming back to them, it is hard to tell what each one wants. The page answers that per thread in one line the user can act on, sorted into lanes and numbered by sidebar position, so Ctrl and the number jumps straight to it. You do the judging; the scripts collect and lay out.
 
 `S=~/.claude/skills/thread-explainer/scripts`
 
@@ -21,33 +21,33 @@ Read `read.md` whole, then write `judgments.json` beside it, one entry per threa
 { "threads": { "<thread id>": {
   "kind": "answer",
   "about": "What the thread is about now, one sentence.",
-  "you": "The one thing he does next.",
+  "you": "The one thing the user does next.",
   "happened": "What it did and found, two or three sentences.",
-  "context": "Optional: what he needs to know before acting.",
-  "links": [{ "label": "overnight page", "href": "/home/thatmike1/.../index.html" }]
+  "context": "Optional: what the user needs to know before acting.",
+  "links": [{ "label": "overnight page", "href": "/home/you/.../index.html" }]
 } } }
 ```
 
 The lanes, one `kind` per thread:
 
-- `answer`: the last reply asks him something he can answer from the chat.
-- `look-answer`: it made something (a page, an image, a PR) and wants his verdict on it.
-- `do`: his next step happens outside the chat: a click, a setting, a key to rotate, a fresh thread to start.
+- `answer`: the last reply asks the user something they can answer from the chat.
+- `look-answer`: it made something (a page, an image, a PR) and wants the user's verdict on it.
+- `do`: the user's next step happens outside the chat: a click, a setting, a key to rotate, a fresh thread to start.
 - `look`: it made something worth opening, and nothing waits on a reply.
 - `running`: work it started is still going, as a run, a delegated agent, or a schedule or job elsewhere; `you` says what comes back.
 - `none`: finished, settling it is all that is left; `you` stays empty.
 
 Reading a thread:
 
-- His own messages carry the ask, and the tail is often progress lines. When they disagree, his latest real message wins.
-- A Jarvis thread runs for a day or more, plans and hands off, so `read.md` gives it four of his messages: read them all. Its next step often sits in his own long message. On 22 Oct 2026 that was "write a handoff, I start a fresh Jarvis, settle this one", while the tail still talked about decisions he had moved past.
+- The user's own messages carry the ask, and the tail is often progress lines. When they disagree, the user's latest real message wins.
+- A long-running helper thread (one started with `/jarvis`) runs for a day or more, plans and hands off, so `read.md` gives it four of the user's messages: read them all. Its next step often sits in the user's own long message, such as "write a handoff, I start a fresh helper, settle this one", while the tail still talks about decisions already moved past.
 - Date-bound wording (tonight, tomorrow, before the trip) gets checked against the run date at the top of `read.md`; a step whose day has passed is stale.
-- When he wrote last and nothing is running, the thread never answered him: that is `do`, and `you` says so.
-- `about` is what the thread is about now, since titles go stale. `you` is an imperative short enough for a strip of label tape, about fifteen words, in his plain words: no ids, model names or the thread's own jargon.
-- `links` are what he must open to act: files listed under the thread that are not marked missing, and web pages a reply sends him to.
+- When the user wrote last and nothing is running, the thread never answered them: that is `do`, and `you` says so.
+- `about` is what the thread is about now, since titles go stale. `you` is an imperative short enough for a strip of label tape, about fifteen words, in the user's plain words: no ids, model names or the thread's own jargon.
+- `links` are what the user must open to act: files listed under the thread that are not marked missing, and web pages a reply sends the user to.
 
 The step is done when every thread in `read.md` has an entry. A thread you skip shows on the page as "Not read in this run".
 
 ## 3. Build and open
 
-`node $S/build.mjs <run folder>` prints the page, `~/.cache/thread-explainer/latest.html`; open it with `xdg-open`. Reply in a line or two: how many threads want an answer or a move from him, and that the page is open.
+`node $S/build.mjs <run folder>` prints the page, `~/.cache/thread-explainer/latest.html`; open it with `xdg-open`. Reply in a line or two: how many threads want an answer or a move from the user, and that the page is open.

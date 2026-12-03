@@ -11,7 +11,7 @@
     Direction: a sorting wall. Each kind of ask is a full-height field of colour,
     edge to edge with no gutters; a thread is a large sidebar number hung in the
     margin, a title, and one strip of label-maker tape in the field's strong hue
-    for what Mike has to do. No cards: rules and the hung number do the grouping.
+    for what the user has to do. No cards: rules and the hung number do the grouping.
   */
   :root {
     --page: oklch(0.965 0.004 250);
@@ -268,7 +268,7 @@ function render() {
   restore.hidden = !hiddenCount;
   restore.textContent = `${hiddenCount} hidden`;
   document.querySelectorAll('#view button').forEach(b => b.setAttribute('aria-pressed', String(state.view === b.dataset.v)));
-  // a rebuild keeps where he had scrolled, sideways and in every lane
+  // a rebuild keeps where the user had scrolled, sideways and in every lane
   const old = document.querySelector('.wall');
   const left = old?.scrollLeft || 0;
   const tops = Object.fromEntries([...(old?.children || [])].map(c => [c.dataset.kind, c.scrollTop]));

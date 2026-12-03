@@ -43,12 +43,12 @@ const session = (id, nativeId) => db.prepare('INSERT INTO orchestration_v2_proje
 session('self', 'session-me');
 session('child', 'session-child');
 
-// a T3 notice lands after the agent's reply; it is not Mike talking
+// a T3 notice lands after the agent's reply; it is not the user talking
 say('older', 'user', 'please sort the tabs into shelves for me', '2026-10-22T10:00:00.000Z');
 say('older', 'assistant', `Shelves are up at /home/nobody/shelves.html and the cut is /home/nobody/cut.mp4. ${'progress line. '.repeat(400)}Which shelf goes first?`, '2026-10-22T10:05:00.000Z');
 say('older', 'user', 'Delegated task reached a terminal state: completed', '2026-10-22T10:06:00.000Z', 'agent');
 
-// a Jarvis thread keeps four of his messages, not two
+// a helper thread keeps four of the user's messages, not two
 say('pinned-a', 'user', '$jarvis read the overnight notes and tell me what happened', '2026-10-21T09:00:00.000Z');
 for (let i = 1; i <= 5; i++) {
   say('pinned-a', 'user', `long message number ${i} with real words in it`, `2026-10-22T0${i}:00:00.000Z`);
@@ -76,9 +76,9 @@ test('settled, snoozed and subagent threads are left out', () => {
   for (const id of ['settled', 'snoozed', 'child', 'self']) assert.equal(byId[id], undefined);
 });
 
-test('a T3 notice does not count as Mike having the last word', () => {
-  assert.equal(byId.older.lastWordIsMike, false);
-  assert.deepEqual(byId.older.exchanges.map(e => e.mike), ['please sort the tabs into shelves for me']);
+test('a T3 notice does not count as the user having the last word', () => {
+  assert.equal(byId.older.lastWordIsUser, false);
+  assert.deepEqual(byId.older.exchanges.map(e => e.user), ['please sort the tabs into shelves for me']);
 });
 
 test('pages and files of any type are picked up from replies', () => {
@@ -96,10 +96,10 @@ test('an agent delegated from a thread leaves that thread out', () => {
   assert.deepEqual(ids, ['pinned-a', 'pinned-b', 'older', 'self']);
 });
 
-test('a Jarvis thread carries four exchanges, each with its answer', () => {
-  assert.equal(byId['pinned-a'].jarvis, true);
+test('a helper thread carries four exchanges, each with its answer', () => {
+  assert.equal(byId['pinned-a'].helper, true);
   assert.deepEqual(byId['pinned-a'].exchanges.map(e => e.reply), ['answer 2', 'answer 3', 'answer 4', 'answer 5']);
-  assert.equal(byId.older.jarvis, false);
+  assert.equal(byId.older.helper, false);
 });
 
 test('running delegated agents are listed under their parent', () => {
