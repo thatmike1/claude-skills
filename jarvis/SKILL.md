@@ -130,6 +130,27 @@ Every block is one of three **kinds**, and the kind decides where it happens:
 Between the first two: anything that means reading a lot, or reacting to many items,
 is a walkthrough. A one-glance check (a link opens, a fix is live) stays here.
 
+### The queue moves with the work
+
+The queue page is the one picture of his day, and you are the one who keeps it true.
+`jarvis` itself holds only his presence, the events, the current step and on or off;
+nothing about the day lives there. So every time work changes state in a turn, the
+queue changes in that turn:
+
+- You launch a thread: its block exists and runs beside him (`aq add` or `aq plan`,
+  `aq link` to the thread, `aq beside <id> "what runs it"`).
+- A thread comes back needing him (a try, a read, a yes): its block goes back into his
+  queue (`aq unpark <id> --at N`) with the step he takes first. Several small ones can
+  share one block.
+- A line of the day plan is already covered: `aq covers <id> <words from the line>`,
+  or `aq covers <words> --where "..."` when it went somewhere with no block, so the
+  plan card stops offering it for the dump.
+- A raw thought on the dump that nobody will plan today becomes a `random-thought`
+  bead in his words and leaves the shelf.
+
+On 3 Dec 2026 five launched jobs and Wickfall's deadline were missing from the page
+while he was asked about all of them in chat.
+
 ### By hand, step by step
 
 - Cut the block into steps and hand him one: `jarvis step "<the step>" --block <id>`,

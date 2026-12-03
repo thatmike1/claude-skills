@@ -35,7 +35,7 @@ Never show or mention how long an item has sat in the dump: he expects an age on
 
 **Ready to launch** is a separate shelf: beads labelled `queue` that nobody has claimed (`aq list` → `ready`, with each bead's home, `runs on:` line, spec and `launch` line). They are specced work, not thoughts, so a planning pass leaves them alone and never dumps them. The page starts nothing: he copies a launch line ("launch <bead id>: <title>") to Jarvis, and the bead leaves the shelf once it is claimed or closed.
 
-The page also shows today's day plan from the Everything app (`Days/<date>`) with a "Dump it" per line; lines he sends over carry `fromPlan`. `aq dump "title" [--description d]` puts something on the shelf for him. `aq undump <id>` sends a block back.
+The page also shows today's day plan from the Everything app (`Days/<date>`) with a "Dump it" per line; lines he sends over carry `fromPlan`. A plan line that is already taken care of gets `aq covers <id> <a few words from the line>` (that block stands for it) or `aq covers <words> --where "filed as a bead"` (no block), and the card shows it as here instead of offering it again; `--remove` and `--clear` undo them. `aq dump "title" [--description d]` puts something on the shelf for him. `aq undump <id>` sends a block back.
 
 **Beside him: the second lane.** Work that goes on without his attention sits in a lane at the foot of the block card, off his clock, so he can start the next block. Two kinds:
 
