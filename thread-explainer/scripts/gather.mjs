@@ -16,6 +16,7 @@
  */
 
 import { createRequire } from 'node:module';
+import { isListedT3Thread } from '../../shared/t3-state.mjs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
@@ -94,6 +95,7 @@ const all = rows.map(r => {
     project: projects.get(String(r.project_id)) || '',
     createdAt: String(r.created_at),
     archived: Boolean(r.archived_at),
+    listed: isListedT3Thread(p),
     settled: p.settledOverride === 'settled' || Boolean(p.settledAt),
     snoozed: ms(p.snoozedUntil) > Date.now(),
     pinned: Boolean(p.pinnedAt),
@@ -156,7 +158,7 @@ function descendants(id) {
 // local pages, files and links in a reply: what "go look at it" points to
 const ARTIFACT = /(https?:\/\/[^\s)<>\]"'`]+|\/home\/[^\s)<>\]"'`]+\.[a-z0-9]{2,5}\b)/gi;
 
-const open = all.filter(t => !t.settled && !t.archived && t.relation !== 'subagent');
+const open = all.filter(t => t.listed && !t.settled && !t.archived);
 
 const threads = open.map(t => {
   const run = latestRun.get(t.id);

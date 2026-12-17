@@ -9,7 +9,9 @@ Threads stay open after they are done, and the sidebar fills with ones the user 
 
 ## Run
 
-`node ~/.claude/skills/settle-sweep/scripts/sweep.mjs` prints every open thread, newest first: title, status, how long it has been quiet, its link, the user's last real message and the agent's last words. Settled, snoozed, archived and subagent threads are left out, and so is the thread you run in.
+When T3 tools are available, get the local list with `t3_thread_list` (`allProjects: true`, `includeSubagents: false`, `settled: false`, `snoozed: false`, follow `nextCursor`). Use that list for membership and the script for message text. Skip the calling thread. If the lists differ, omit script-only rows and read missing threads with `t3_thread_read`.
+
+`node ~/.claude/skills/settle-sweep/scripts/sweep.mjs` prints open threads on this machine, newest first: title, status, how long it has been quiet, its link, the user's last real message and the agent's last words. It skips settled, snoozed and archived threads, side chats, workflow steps, delegates and the current thread.
 
 ## Judge
 
@@ -21,7 +23,7 @@ One line per thread, led by its link exactly as printed, so the line is clickabl
 
 The user's latest real message beats the agent's tail when they disagree. Date-bound wording (tonight, tomorrow) is checked against today; a step whose day has passed is stale.
 
-When 400 characters of last words are not enough to judge, read that one thread with `t3_thread_read` (low `limit`, `maxCharsPerItem` around 1500) rather than guessing. The script stays the first pass: one call covers every thread, where T3's tools would need a list plus a read per thread.
+When 400 characters of last words are not enough to judge, read that one thread with `t3_thread_read` (low `limit`, `maxCharsPerItem` around 1500) rather than guessing.
 
 ## Settling
 

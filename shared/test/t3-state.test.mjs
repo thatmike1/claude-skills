@@ -244,6 +244,36 @@ test('V2 subagent threads stay out of the open roster but remain in --all', () =
   assert.equal(child.subagent, true);
 });
 
+test('V2 lists ordinary forks but keeps side chats, workflow steps and remote delegates for --all', () => {
+  const opts = v2Fixture();
+  const db = new DatabaseSync(opts.dbPath);
+  const update = db.prepare('UPDATE orchestration_v2_projection_threads SET payload_json = ? WHERE thread_id = ?');
+  const fork = { parentThreadId: 'legacy', relationshipToParent: 'fork' };
+  update.run(JSON.stringify({ lineage: fork, delegatedFrom: null }), 'handoff');
+  update.run(JSON.stringify({ lineage: { ...fork, sideChat: true } }), 'new');
+  update.run(JSON.stringify({ lineage: { workflowStep: true } }), 'legacy');
+  assert.deepEqual(t3OpenThreads(opts).map(t => t.threadId), ['handoff']);
+  assert.equal(t3OpenThreads({ ...opts, all: true }).length, 3);
+  update.run(JSON.stringify({ delegatedFrom: { threadId: 'elsewhere' } }), 'handoff');
+  db.close();
+  assert.deepEqual(t3OpenThreads(opts), []);
+  assert.equal(t3OpenThreads({ ...opts, all: true }).length, 3);
+});
+
+test('a newer side chat sharing a session cannot hide the listed thread', () => {
+  const opts = v2Fixture();
+  const db = new DatabaseSync(opts.dbPath);
+  db.exec(`
+    UPDATE orchestration_v2_projection_threads SET payload_json = '{"lineage":{"sideChat":true}}'
+      WHERE thread_id = 'new';
+    UPDATE orchestration_v2_projection_provider_threads
+      SET payload_json = '{"nativeThreadRef":{"nativeId":"current-session"}}' WHERE thread_id = 'new';
+  `);
+  db.close();
+  assert.equal(t3ThreadsBySession(opts).get('current-session').threadId, 'new');
+  assert.deepEqual(t3OpenThreads(opts).map(t => t.threadId), ['handoff', 'legacy']);
+});
+
 test('V2 falls back to newest native provider thread when active identity is absent', () => {
   const opts = v2Fixture();
   const db = new DatabaseSync(opts.dbPath);

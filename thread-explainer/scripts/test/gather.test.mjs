@@ -30,7 +30,14 @@ const say = (id, role, text, at, createdBy = 'user') => db.prepare('INSERT INTO 
 thread('pinned-b', '2026-10-20T08:00:00.000Z', { pinnedAt: '2026-10-20T08:00:00.000Z', pinOrderKey: 'b' });
 thread('pinned-a', '2026-10-20T09:00:00.000Z', { pinnedAt: '2026-10-20T09:00:00.000Z', pinOrderKey: 'a' });
 thread('older', '2026-10-21T08:00:00.000Z');
-thread('newer', '2026-10-21T09:00:00.000Z');
+thread('newer', '2026-10-21T09:00:00.000Z', {
+  lineage: { parentThreadId: 'older', relationshipToParent: 'fork' }, delegatedFrom: null,
+});
+thread('side', '2026-10-22T12:00:00.000Z', {
+  lineage: { parentThreadId: 'older', relationshipToParent: 'fork', sideChat: true },
+});
+thread('step', '2026-10-22T12:00:00.000Z', { lineage: { workflowStep: true } });
+thread('remote', '2026-10-22T12:00:00.000Z', { delegatedFrom: { threadId: 'elsewhere' } });
 thread('self', '2026-10-21T10:00:00.000Z');
 thread('snoozed', '2026-10-22T12:00:00.000Z', { snoozedUntil: '2999-01-01T00:00:00.000Z' });
 thread('settled', '2026-10-22T12:00:00.000Z', { settledAt: '2026-10-22T12:30:00.000Z' });
@@ -72,8 +79,8 @@ test('threads come in sidebar order, numbered with the calling thread counted', 
     ['1 pinned-a', '2 pinned-b', '3 older', '4 newer']);
 });
 
-test('settled, snoozed and subagent threads are left out', () => {
-  for (const id of ['settled', 'snoozed', 'child', 'self']) assert.equal(byId[id], undefined);
+test('hidden threads do not take a sidebar number, ordinary forks do', () => {
+  for (const id of ['settled', 'snoozed', 'child', 'self', 'side', 'step', 'remote']) assert.equal(byId[id], undefined);
 });
 
 test('a T3 notice does not count as the user having the last word', () => {

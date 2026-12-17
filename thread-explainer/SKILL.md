@@ -11,7 +11,11 @@ Threads get fired as ideas arrive, and coming back to them, it is hard to tell w
 
 ## 1. Gather
 
-`node $S/gather.mjs` reads T3's state read-only and prints a new run folder holding `facts.json` for the build and `read.md` for you. The thread you run in is found from your session id and left out (for a delegated agent, the thread it works for), and so are snoozed threads.
+When T3 tools are available, get the local list with `t3_thread_list` (`allProjects: true`, `includeSubagents: false`, `settled: false`, `snoozed: false`, follow `nextCursor`). Use that list to decide which threads to include and the script for message text.
+
+`node $S/gather.mjs` reads this machine’s T3 database read-only and prints a new run folder holding `facts.json` for the build and `read.md` for you. The thread you run in is found from your session id and left out (for a delegated agent, the thread it works for), as are settled, snoozed and archived threads, side chats, workflow steps and delegates.
+
+Compare thread IDs after excluding the caller as above. If they differ, refresh both lists once to catch changes during gathering. For any remaining difference, remove extra rows from this run’s `facts.json` and add missing threads using `t3_thread_read`. Judge the same set the page will build.
 
 ## 2. Judge every thread
 

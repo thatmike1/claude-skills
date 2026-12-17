@@ -58,6 +58,14 @@ const QUERY = `
    WHERE t.deleted_at IS NULL
    ORDER BY t.updated_at ASC`;
 
+/** match T3's isListedThreadLineage and isDelegatedAppThread with includeSubagents off. */
+export function isListedT3Thread({ lineage, delegatedFrom }) {
+  return lineage?.relationshipToParent !== 'subagent'
+    && lineage?.sideChat !== true
+    && lineage?.workflowStep !== true
+    && delegatedFrom == null;
+}
+
 /** merge live thread state with legacy identities only where V2 has none. */
 function v2Rows(db, legacy) {
   const old = new Map(legacy.map(row => [row.thread_id, row]));
@@ -110,6 +118,7 @@ function v2Rows(db, legacy) {
       settled_at: thread.settledAt,
       snoozed_until: thread.snoozedUntil,
       relationship_to_parent: thread.lineage?.relationshipToParent,
+      listed: isListedT3Thread(thread),
     };
   });
 }
@@ -202,12 +211,14 @@ function shape(row, nowMs) {
  * A session id can appear on two threads when one was resumed from the other;
  * the query's ascending order leaves the most recent thread holding the key.
  *
- * @param {{ nowMs?: number, dbPath?: string }} [opts] `nowMs` is the clock snoozes are judged against
+ * @param {{ nowMs?: number, dbPath?: string, listedOnly?: boolean }} [opts] `nowMs` is the clock snoozes are judged against
  * @returns {Map<string, object>}
  */
-export function t3ThreadsBySession({ nowMs = Date.now(), dbPath = process.env.T3_STATE_DB || t3StateDbPath() } = {}) {
+export function t3ThreadsBySession({ listedOnly = false, nowMs = Date.now(), dbPath = process.env.T3_STATE_DB || t3StateDbPath() } = {}) {
   const out = new Map();
   for (const row of rawRows(dbPath)) {
+    // a hidden fork must not replace a listed thread that shares its session
+    if (listedOnly && row.listed === false) continue;
     const thread = shape(row, nowMs);
     if (thread) out.set(thread.sessionId, thread);
   }
@@ -220,17 +231,16 @@ export function t3ThreadsBySession({ nowMs = Date.now(), dbPath = process.env.T3
  * Settled threads are excluded by default and that is the point of the call:
  * settled is what the user has already dealt with, it only ever grows, and what
  * is left is the set of loops still open on them. Snoozed and archived threads
- * are parked by the same deliberate act and go with it. Subagent threads go too:
- * the sidebar never lists them, they are never settled, and a busy delegating
- * day leaves hundreds of them behind their parents.
+ * are parked by the same deliberate act and go with it. The sidebar also hides
+ * side chats, workflow steps and delegated threads.
  *
  * @param {{ all?: boolean, nowMs?: number, dbPath?: string }} [opts] `all` keeps everything
  * @returns {object[]}
  */
 export function t3OpenThreads({ all = false, nowMs = Date.now(), dbPath } = {}) {
-  const threads = [...t3ThreadsBySession({ nowMs, dbPath }).values()];
+  const threads = [...t3ThreadsBySession({ nowMs, dbPath, listedOnly: !all }).values()];
   const kept = all
     ? threads
-    : threads.filter(t => !t.settled && !t.snoozed && !t.archived && !t.subagent);
+    : threads.filter(t => !t.settled && !t.snoozed && !t.archived);
   return kept.reverse();
 }

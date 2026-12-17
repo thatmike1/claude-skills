@@ -18,7 +18,7 @@ arena/                    — same prompt to N T3 child candidates, rubric writt
 goblin/                   — neurodivergent thought structuring (compile/decompose/estimate/decide)
 oocl/                     — recompose pages stuck in a narrow centred column so the width carries content
 wonder-pill/              — divergent ideation (assumption audit -> inverted what-ifs -> local html mind map); ported from ara-mkr/Wonder-Pill, MIT
-shared/                   — Claude Code, Codex and Antigravity JSONL discovery, parsing, search, plus T3 Code's state; imported by morning, evening, scan, peek, settle-sweep
+shared/                   — Claude Code, Codex and Antigravity JSONL discovery, parsing, search, plus T3 Code's state; imported by morning, evening, scan, peek, settle-sweep, thread-explainer
 ```
 
 ## Skill Format
