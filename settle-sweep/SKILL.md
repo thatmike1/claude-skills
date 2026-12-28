@@ -27,6 +27,6 @@ When 400 characters of last words are not enough to judge, read that one thread 
 
 ## Settling
 
-You cannot settle threads yourself: T3's database has one writer, and the user clicks. Lead the reply with the count they can settle, then the lines, settles first.
+Never write to T3's database, it has one writer. With `t3_thread_organize` available, offer to settle the finished ones and do it on the user's yes; without it, the user clicks. Lead the reply with the count they can settle, then the lines, settles first.
 
 The whole board, sorted into lanes on a page, is the `thread-explainer` skill.
